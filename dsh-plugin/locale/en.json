@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Overlay pipeline",
+    "description": "Turns a voiceover SRT into animated overlay videos: AI-style card choreography with lint gates, transparent ProRes MOV export via the local overlay-studio engine, MiniMax voice-clone narration, voice-aligned timeline remapping, and final MP4 composition.",
+    "detail": "docs/DETAIL.md"
+  }
+}

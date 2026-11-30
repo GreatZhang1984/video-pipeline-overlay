@@ -1,0 +1,6 @@
+- insert:
+    - id: overlay-pipeline
+      name: '@local/overlay-pipeline'
+      config:
+        engineRoot: 'D:\overlaystudio\overlay-studio\motion-playground'
+        workspaceRoot: 'D:\视频流水线V2'

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Overlay 动效流水线",
+    "description": "把口播 SRT 变成动效视频：分段配卡编排与体检硬闸、经本地 overlay-studio 引擎导出透明 ProRes MOV、MiniMax 克隆音色配音、按配音节奏自动对齐时间轴，并合成可直接发布的完整成片。",
+    "detail": "docs/DETAIL.md"
+  }
+}

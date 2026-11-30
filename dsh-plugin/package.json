@@ -1,0 +1,28 @@
+{
+  "name": "@local/overlay-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "口播 SRT 转动效视频流水线：编排体检、透明 MOV 导出、MiniMax 克隆配音、时间轴对齐与完整成片合成；渲染复用本地 overlay-studio。",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "SKILL.md",
+    "templates",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
