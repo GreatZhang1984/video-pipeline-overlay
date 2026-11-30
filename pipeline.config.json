@@ -1,0 +1,22 @@
+{
+  "engine": {
+    "root": "D:\\overlaystudio\\overlay-studio\\motion-playground",
+    "port": 5177
+  },
+  "export": {
+    "fps": 30,
+    "outputs": ["mov"],
+    "speed": 1
+  },
+  "minimax": {
+    "host": "https://api.minimax.cn",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "speed": 1,
+    "gapSec": 0.12,
+    "apiKeyFile": ".run/minimax.key"
+  },
+  "compose": {
+    "bg": "0x101010"
+  }
+}
