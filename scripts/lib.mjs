@@ -19,8 +19,24 @@ export function loadConfig() {
   const file = path.join(PIPELINE_ROOT, "pipeline.config.json");
   const cfg = JSON.parse(fs.readFileSync(file, "utf8"));
   if (!cfg?.engine?.root) throw new Error(`pipeline.config.json 缺 engine.root`);
-  if (!fs.existsSync(cfg.engine.root)) throw new Error(`引擎目录不存在:${cfg.engine.root}`);
   return cfg;
+}
+
+/** 引擎目录校验:只有真正用到引擎的环节(导出/体检/服务管理)才需要 */
+export function engineRootExists(cfg) {
+  return fs.existsSync(cfg.engine.root);
+}
+
+export function requireEngineRoot(cfg) {
+  if (!engineRootExists(cfg)) {
+    throw new Error(
+      `引擎目录不存在:${cfg.engine.root}\n` +
+        `本环节需要 overlay-studio 作为渲染引擎。获取方式:\n` +
+        `  git clone https://github.com/jeszhou/overlay-studio.git\n` +
+        `  cd overlay-studio/motion-playground && npm ci\n` +
+        `然后把实际路径填进 pipeline.config.json 的 engine.root。`,
+    );
+  }
 }
 
 export function engineUrl(cfg) {
@@ -107,6 +123,9 @@ export function stopEngine() {
  */
 export function runLint(cfg, overlayPath, durationSec, mode = "pipe") {
   const engineRoot = cfg.engine.root;
+  if (!fs.existsSync(engineRoot)) {
+    return { status: null, error: `引擎目录不存在:${engineRoot}(体检需要 overlay-studio 作渲染引擎,见 README)` };
+  }
   const tsxCli = path.join(engineRoot, "node_modules", "tsx", "dist", "cli.mjs");
   const tsconfig = path.join(engineRoot, "tsconfig.app.json");
   if (!fs.existsSync(tsxCli)) {

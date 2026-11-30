@@ -20,7 +20,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
-import { loadConfig, ensureEngine, engineUrl, runLint, PIPELINE_ROOT, RUN_DIR } from "./lib.mjs";
+import { loadConfig, ensureEngine, engineUrl, runLint, requireEngineRoot, PIPELINE_ROOT, RUN_DIR } from "./lib.mjs";
 
 // ---- 参数解析 ----
 const argv = process.argv.slice(2);
@@ -63,6 +63,7 @@ if (!Array.isArray(doc?.cards) || !doc.cards.length) {
 }
 
 const cfg = loadConfig();
+requireEngineRoot(cfg);
 const engineRoot = cfg.engine.root;
 const exportCfg = cfg.export ?? {};
 const fps = flags.fps ?? exportCfg.fps ?? 30;

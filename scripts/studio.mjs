@@ -19,6 +19,7 @@ import {
   ensureEngine,
   stopEngine,
   chromiumStatus,
+  requireEngineRoot,
   PID_FILE,
   LOG_FILE,
 } from "./lib.mjs";
@@ -78,6 +79,7 @@ async function main() {
       await check();
       break;
     case "start": {
+      requireEngineRoot(cfg);
       if (await probeEngine(url)) {
         console.log(`引擎已在跑:${url}(复用,不重复启动)`);
         break;
@@ -92,6 +94,7 @@ async function main() {
       break;
     }
     case "install-browser": {
+      requireEngineRoot(cfg);
       console.log("下载渲染用 Chromium(约 150MB,一次即可)…");
       const cli = path.join(cfg.engine.root, "node_modules", "puppeteer", "lib", "puppeteer", "node", "cli.js");
       if (!fs.existsSync(cli)) {
